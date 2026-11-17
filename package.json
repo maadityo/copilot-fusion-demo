@@ -1,0 +1,20 @@
+{
+  "name": "copilot-fusion-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic ten-minute Copilot Fusion regression demo",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0 <27"
+  },
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "test": "npm run test:total",
+    "test:total": "node --test --test-name-pattern=calculateTotal",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
