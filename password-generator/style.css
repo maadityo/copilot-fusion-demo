@@ -1,0 +1,253 @@
+:root {
+  color-scheme: dark;
+  --page: #11161e;
+  --panel: #1a232e;
+  --readout: #111a23;
+  --line: #425267;
+  --control-line: #68798e;
+  --text: #f0f3f8;
+  --muted: #b6c3d3;
+  --accent: #c5bafa;
+  --accent-hover: #d7ceff;
+  --error: #ffb9ab;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-block-size: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 5vw, 3rem);
+  display: grid;
+  place-items: center;
+  background: var(--page);
+  color: var(--text);
+}
+
+main {
+  inline-size: min(100%, 38rem);
+  min-inline-size: 0;
+}
+
+header {
+  margin-block-end: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 5vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+header p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+form {
+  --inset: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--panel);
+  box-shadow: 0 1rem 2.5rem #0003;
+}
+
+.result {
+  padding: var(--inset);
+  border-block-end: 1px solid var(--line);
+  border-radius: 0.8rem 0.8rem 0 0;
+  background: var(--readout);
+}
+
+.password-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  margin-block-start: 0.5rem;
+}
+
+#password,
+button {
+  min-block-size: 2.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+}
+
+#password {
+  min-inline-size: 0;
+  color: var(--accent-hover);
+  background: var(--page);
+  font: clamp(0.875rem, 2vw, 1.125rem)/1.4 ui-monospace, Consolas, monospace;
+}
+
+#password::placeholder {
+  color: var(--muted);
+}
+
+button {
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  color: var(--muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--page);
+}
+
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.field-heading,
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.strength-heading {
+  margin-block-start: 1rem;
+}
+
+#strength-rating,
+.range-labels {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+meter {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+meter::-webkit-meter-bar {
+  background: var(--page);
+  border: 1px solid var(--line);
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+
+meter::-moz-meter-bar {
+  background: var(--accent);
+}
+
+.settings {
+  display: grid;
+  gap: 1.2rem;
+  padding: var(--inset) var(--inset) 0;
+}
+
+output {
+  color: var(--accent-hover);
+  font-size: 1.2rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+input[type="range"] {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 1.5rem;
+  margin: 0;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-block-end: 0.4rem;
+  padding: 0;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  border-block-end: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.options input {
+  flex: none;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin: 0;
+}
+
+.options span {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#status,
+noscript {
+  display: block;
+  min-block-size: 1.5em;
+  margin: 0.6rem var(--inset) 0.8rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#status.error,
+noscript {
+  color: var(--error);
+}
+
+@media (max-width: 32rem) {
+  .password-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 24rem) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}

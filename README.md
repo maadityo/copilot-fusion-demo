@@ -5,6 +5,8 @@ butuh JSON, lalu butuh streaming untuk mulai memproses angka sebelum perhitungan
 selesai. Tiga tugas itu menunjukkan kapan **Single**, **Cascade**, dan
 **Critique** masuk akal.
 
+[Lompat ke Demo 2: Password Generator](#demo-2-password-generator)
+
 ## 0. Siapkan panggung
 
 1. Buka folder repo ini di **GitHub Copilot app** dan terminal PowerShell.
@@ -121,3 +123,65 @@ masukan supaya model awal bisa memperbaiki drafnya."
 
 [Cara kerja Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
 | [Memilih model di Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/choose-a-model)
+
+## Demo 2: Password Generator
+
+**Pembuka:** "Kalau tadi kita mengubah script yang sudah ada, sekarang kita
+bikin aplikasi kecil dari nol. Tiga file saja, langsung jalan di browser."
+
+### 1. Bangun di Fusion Standard
+
+Untuk demo live, buka folder kosong di Copilot app supaya Copilot tidak
+memakai contoh yang sudah jadi. Pilih **Fusion Standard** dan kirim:
+
+```text
+Buat Random Password Generator dengan index.html, style.css, dan script.js
+saja. Gunakan HTML, CSS, dan JavaScript vanilla; jangan pakai npm, framework,
+atau library. Aplikasi harus jalan saat index.html dibuka langsung.
+
+Buat UI gelap yang tetap nyaman di layar ponsel. Tambahkan tombol Generate
+password, slider panjang 6-24, dan checkbox uppercase, lowercase, angka,
+dan simbol. Hasil hanya boleh berisi tipe yang dipilih, minimal satu
+karakter dari tiap tipe. Kalau semua tipe mati, tampilkan pesan.
+Tambahkan tombol Copy password dengan konfirmasi setelah berhasil, dan
+indikator perkiraan kekuatan. Gunakan crypto.getRandomValues(), bukan
+Math.random(), untuk memilih karakter.
+```
+
+Fusion Standard memilih satu model untuk tugas ini. Kalau tidak ingin
+menunggu hasil live, buka contoh siap pakai dari folder repo:
+
+```powershell
+Invoke-Item .\password-generator\index.html
+```
+
+### 2. Tunjukkan hasilnya di browser
+
+1. Klik **Generate password** dengan pengaturan awal. Tunjukkan hasil 16
+   karakter, lalu klik **Copy password** dan lihat pesan konfirmasi.
+2. Geser ke **6**, sisakan **Numbers**, lalu generate lagi. Hasilnya harus
+   tepat enam digit dan indikator kekuatannya berubah.
+3. Matikan **Numbers** juga. Aplikasi harus menjelaskan bahwa minimal satu
+   tipe wajib dipilih, dan tombol Copy tidak boleh menyalin hasil lama.
+4. Nyalakan semua tipe, geser ke **24**, lalu generate lagi. Persempit
+   jendela browser untuk menunjukkan bahwa kontrol tetap bisa dipakai.
+
+Pakai cek ini sebagai analogi **Cascade**: draf yang lolos bisa langsung
+diterima; kalau gagal, model yang lebih kuat bisa mengambil alih. Cek di
+browser ini menunjukkan perilaku aplikasi, bukan keputusan routing Fusion.
+
+### 3. Naikkan ke Fusion High untuk review jika tersedia
+
+**Ucapkan:** "Tampilannya sudah jalan. Sekarang saya mau periksa hal yang
+gampang terlewat kalau cuma lihat layar."
+
+```text
+Review ketiga file tanpa mengedit dulu. Periksa pemilihan karakter tanpa
+bias, kasus semua checkbox mati, clipboard yang ditolak browser, dan fokus
+keyboard di layar sempit. Untuk tiap temuan, tunjukkan cara mereproduksi
+dan usulkan perbaikan sekecil mungkin.
+```
+
+Kalau terlihat model lain meninjau draf lalu model awal merevisi, itu
+contoh **Critique**. Meminta review atau memilih High saja bukan bukti
+bahwa Fusion menjalankan pola itu. Pakai hanya password contoh saat demo.

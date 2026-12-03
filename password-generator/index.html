@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Password Generator</h1>
+        <p>Choose your settings and generate a password right in your browser.</p>
+      </header>
+
+      <form id="generator">
+        <section class="result" aria-label="Password result">
+          <label for="password">Generated password</label>
+          <div class="password-row">
+            <input id="password" type="text" readonly autocomplete="off" spellcheck="false"
+              placeholder="No password generated">
+            <button type="button" id="copy" disabled>Copy password</button>
+          </div>
+
+          <div class="field-heading strength-heading">
+            <label for="strength-meter">Estimated strength</label>
+            <span id="strength-rating">Not generated</span>
+          </div>
+          <meter id="strength-meter" min="0" max="3" value="0" aria-valuetext="Not generated"></meter>
+        </section>
+
+        <section class="settings" aria-label="Password settings">
+          <div>
+            <div class="field-heading">
+              <label for="length">Password length</label>
+              <output id="length-display" for="length" aria-hidden="true">16</output>
+            </div>
+            <input type="range" id="length" min="6" max="24" value="16">
+            <div class="range-labels" aria-hidden="true"><span>6</span><span>24</span></div>
+          </div>
+
+          <fieldset>
+            <legend>Include characters</legend>
+            <div class="options">
+              <label><input type="checkbox" value="uppercase" checked> Uppercase <span>A-Z</span></label>
+              <label><input type="checkbox" value="lowercase" checked> Lowercase <span>a-z</span></label>
+              <label><input type="checkbox" value="numbers" checked> Numbers <span>0-9</span></label>
+              <label><input type="checkbox" value="symbols" checked> Symbols <span>!@#</span></label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="primary">Generate password</button>
+        </section>
+        <p id="status" role="status"></p>
+        <noscript>Enable JavaScript to generate a password.</noscript>
+      </form>
+    </main>
+  </body>
+</html>
